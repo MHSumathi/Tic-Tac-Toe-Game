@@ -39,26 +39,26 @@ def human_move(b):
         print("Invalid move. Try again.")
 
 def computer_move(b, my="O", opp="X"):
-    
+    # 1. Try to win
     for idx in valid_moves(b):
         if winner(place(b, idx, my)) == my:
             return idx
-    
+    # 2. Block opponent
     for idx in valid_moves(b):
         if winner(place(b, idx, opp)) == opp:
             return idx
-    
+    # 3. Take center
     if 4 in valid_moves(b):
         return 4
-    
+    # 4. Take a corner
     for idx in [0,2,6,8]:
         if idx in valid_moves(b):
             return idx
-    
+    # 5. Take a side
     for idx in [1,3,5,7]:
         if idx in valid_moves(b):
             return idx
-    
+    # 6. Fallback
     return valid_moves(b)[0]
 
 def game(two_players=False):
@@ -106,5 +106,5 @@ def main():
     else:
         game(two_players=False)
 
-if _name_ == "_main_":
-    main()
+if __name__ == "__main__":
+    main()
